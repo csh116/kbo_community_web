@@ -1,17 +1,23 @@
 :root {
   color-scheme: light;
-  --bg: #f5f7fa;
+  --bg: #f6f8fb;
   --surface: #ffffff;
-  --surface-2: #eef2f6;
-  --text: #18212f;
-  --muted: #687387;
-  --line: #dce3eb;
+  --surface-2: #f1f4f8;
+  --text: #131a26;
+  --muted: #69748a;
+  --line: #e6eaf1;
+  --line-strong: #d4dae4;
   --brand: #d71920;
+  --brand-soft: #fdecec;
   --brand-2: #094b8d;
+  --brand-2-soft: #eaf1f9;
   --success: #157347;
   --warning: #b86400;
-  --radius: 8px;
-  --shadow: 0 8px 24px rgba(22, 32, 48, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(19, 26, 38, 0.06), 0 1px 3px rgba(19, 26, 38, 0.05);
+  --shadow: 0 4px 16px rgba(19, 26, 38, 0.07);
+  --ring: 0 0 0 3px rgba(9, 75, 141, 0.16);
 }
 
 * {
@@ -176,11 +182,16 @@ textarea {
 .ranking-row {
   display: grid;
   grid-template-columns: 34px 42px minmax(0, 1fr) auto;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
-  min-height: 48px;
-  padding: 10px 14px;
+  min-height: 56px;
+  padding: 12px 18px;
   border-bottom: 1px solid var(--line);
+  transition: background-color 0.15s ease;
+}
+
+.ranking-row:hover {
+  background: var(--surface-2);
 }
 
 .ranking-row:last-child {
@@ -190,19 +201,19 @@ textarea {
 .ranking-rank {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   background: var(--surface-2);
   color: var(--muted);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .ranking-count {
   color: var(--muted);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .container {
@@ -348,14 +359,26 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 38px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button:hover {
+  background: var(--surface-2);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
 }
 
 .button.primary {
@@ -364,15 +387,25 @@ textarea {
   color: white;
 }
 
+.button.primary:hover {
+  background: #c0151b;
+  border-color: #c0151b;
+}
+
 .button.ghost {
+  border-color: transparent;
   background: transparent;
   box-shadow: none;
 }
 
+.button.ghost:hover {
+  background: var(--surface-2);
+}
+
 .button.small {
-  min-height: 30px;
-  padding: 0 9px;
-  font-size: 12px;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
 }
 
 .bottom-nav {
@@ -672,9 +705,9 @@ textarea {
 }
 
 .home-portal {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 14px 14px 28px;
+  padding: 24px 20px 40px;
 }
 
 .home-board-index,
@@ -684,21 +717,22 @@ textarea {
 .board-feed-card {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .home-board-index {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .baseball-news-ticker {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  min-height: 46px;
-  margin-bottom: 12px;
-  background: linear-gradient(180deg, #ffffff, #fbfcfe);
+  min-height: 50px;
+  margin-bottom: 16px;
+  background: var(--surface);
 }
 
 .news-ticker-label {
@@ -791,12 +825,12 @@ textarea {
 }
 
 .home-game-strip {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .home-game-row {
   display: grid;
-  grid-auto-columns: minmax(172px, 1fr);
+  grid-auto-columns: minmax(178px, 1fr);
   grid-auto-flow: column;
   gap: 0;
   overflow-x: auto;
@@ -805,10 +839,15 @@ textarea {
 
 .home-game-card {
   display: grid;
-  min-width: 172px;
-  padding: 9px 10px;
+  min-width: 178px;
+  padding: 14px 12px;
   border-right: 1px solid var(--line);
   background: var(--surface);
+  transition: background-color 0.15s ease;
+}
+
+.home-game-card:hover {
+  background: var(--surface-2);
 }
 
 .home-game-card:last-child {
@@ -816,7 +855,11 @@ textarea {
 }
 
 .home-game-card.favorite {
-  background: linear-gradient(180deg, #fff, #fff7f7);
+  background: var(--brand-soft);
+}
+
+.home-game-card.favorite:hover {
+  background: #fbe0e0;
 }
 
 .home-game-matchup {
@@ -1523,8 +1566,8 @@ textarea {
 
 .home-layout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 300px;
-  gap: 12px;
+  grid-template-columns: 248px minmax(0, 1fr) 320px;
+  gap: 16px;
   align-items: start;
 }
 
@@ -1532,7 +1575,7 @@ textarea {
 .home-center,
 .home-right {
   display: grid;
-  gap: 12px;
+  gap: 16px;
   min-width: 0;
 }
 
@@ -1541,83 +1584,101 @@ textarea {
   justify-content: space-between;
   gap: 10px;
   align-items: center;
-  min-height: 40px;
-  padding: 10px 12px;
+  min-height: 48px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--line);
 }
 
 .portal-box-header h2 {
   display: inline-flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
   margin: 0;
-  color: var(--brand);
-  font-size: 14px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
 }
 
-.portal-box-header.blue h2 {
+.portal-box-header h2 svg {
+  color: var(--brand);
+}
+
+.portal-box-header.blue h2 svg {
   color: var(--brand-2);
 }
 
 .portal-box-header a {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.portal-box-header a:hover {
   color: var(--brand);
-  font-size: 12px;
-  font-weight: 800;
 }
 
 .team-focus-card {
-  padding: 13px;
+  padding: 18px;
 }
 
 .team-focus-top {
   display: flex;
-  gap: 10px;
+  gap: 14px;
   align-items: center;
 }
 
 .team-focus-top strong {
   display: block;
-  margin-top: 3px;
-  font-size: 16px;
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .team-focus-top p {
-  margin: 5px 0 0;
+  margin: 6px 0 0;
   color: var(--muted);
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .portal-label {
   color: var(--muted);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .quick-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 13px 0 10px;
-  border: 1px solid var(--line);
+  gap: 8px;
+  margin: 16px 0 12px;
 }
 
 .quick-actions a {
   display: grid;
   place-items: center;
-  min-height: 34px;
-  border-right: 1px solid var(--line);
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.quick-actions a:last-child {
-  border-right: 0;
+.quick-actions a:hover {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+  color: var(--text);
 }
 
 .home-write-button {
   width: 100%;
-  min-height: 34px;
+  min-height: 42px;
 }
 
 .compact-list,
@@ -1628,9 +1689,14 @@ textarea {
 
 .compact-game {
   display: grid;
-  gap: 3px;
-  padding: 10px 12px;
+  gap: 4px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--line);
+  transition: background-color 0.15s ease;
+}
+
+.compact-game:hover {
+  background: var(--surface-2);
 }
 
 .compact-game:last-child {
@@ -1662,14 +1728,23 @@ textarea {
 
 .activity-links a {
   display: flex;
-  gap: 7px;
+  gap: 9px;
   align-items: center;
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--text);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.activity-links a svg {
+  color: var(--muted);
+}
+
+.activity-links a:hover {
+  background: var(--surface-2);
 }
 
 .activity-links a:last-child {
@@ -1681,16 +1756,17 @@ textarea {
   justify-content: space-between;
   gap: 12px;
   align-items: center;
-  min-height: 48px;
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--surface-2);
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 1px solid var(--brand-2-soft);
+  border-radius: var(--radius);
+  background: var(--brand-2-soft);
 }
 
 .portal-info-slot strong {
-  color: var(--brand);
+  color: var(--brand-2);
   font-size: 14px;
+  font-weight: 700;
 }
 
 .portal-info-slot span {
@@ -1701,7 +1777,16 @@ textarea {
 .board-feed-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 16px;
+}
+
+.board-feed-card {
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.board-feed-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
 }
 
 .board-feed-header {
@@ -1709,25 +1794,30 @@ textarea {
   justify-content: space-between;
   gap: 8px;
   align-items: center;
-  min-height: 38px;
-  padding: 9px 11px;
+  min-height: 46px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--line);
 }
 
 .board-feed-header a {
   overflow: hidden;
-  color: var(--brand);
+  color: var(--text);
   font-size: 14px;
-  font-weight: 900;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.board-feed-header a:hover {
+  color: var(--brand);
 }
 
 .board-feed-header span {
   flex: 0 0 auto;
   color: var(--muted);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .mini-post-list {
@@ -1739,10 +1829,19 @@ textarea {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
   align-items: center;
-  min-height: 33px;
-  padding: 0 11px;
+  min-height: 40px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--line);
   font-size: 13px;
+  transition: background-color 0.15s ease;
+}
+
+.mini-post-row:hover {
+  background: var(--surface-2);
+}
+
+.mini-post-row:hover span {
+  color: var(--brand);
 }
 
 .mini-post-row:last-child {
@@ -1769,35 +1868,45 @@ textarea {
 }
 
 .search-box {
-  padding: 12px;
+  padding: 16px;
 }
 
 .search-box label {
   display: block;
-  margin-bottom: 7px;
-  color: var(--brand-2);
+  margin-bottom: 8px;
+  color: var(--text);
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .search-control {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 38px;
-  border: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1fr) 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
   background: var(--surface);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.search-control:focus-within {
+  border-color: var(--brand-2);
+  box-shadow: var(--ring);
 }
 
 .search-control input {
   min-width: 0;
   border: 0;
-  padding: 9px 10px;
+  padding: 10px 12px;
   outline: 0;
-  font-size: 12px;
+  background: transparent;
+  font-size: 13px;
   line-height: 1.3;
 }
 
 .search-control input::placeholder {
-  font-size: 12px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .search-control button {
@@ -1808,13 +1917,24 @@ textarea {
   background: var(--surface-2);
   color: var(--muted);
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.search-control button:hover {
+  background: var(--brand-2);
+  color: white;
 }
 
 .hot-post {
   display: grid;
-  gap: 5px;
-  padding: 11px 12px;
+  gap: 6px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--line);
+  transition: background-color 0.15s ease;
+}
+
+.hot-post:hover {
+  background: var(--surface-2);
 }
 
 .hot-post:last-child {
@@ -1823,6 +1943,7 @@ textarea {
 
 .hot-post strong {
   font-size: 13px;
+  font-weight: 700;
 }
 
 .hot-post p {
@@ -1856,15 +1977,21 @@ textarea {
 .reaction-row {
   display: grid;
   align-items: center;
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 42px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--line);
   font-size: 13px;
+  transition: background-color 0.15s ease;
+}
+
+.rank-row:hover,
+.reaction-row:hover {
+  background: var(--surface-2);
 }
 
 .rank-row {
-  grid-template-columns: 22px minmax(0, 1fr) auto;
-  gap: 6px;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 8px;
 }
 
 .reaction-row {
@@ -1878,8 +2005,15 @@ textarea {
 }
 
 .rank-row b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--brand-soft);
   color: var(--brand);
   font-size: 12px;
+  font-weight: 700;
 }
 
 .rank-row span {
@@ -2261,6 +2395,31 @@ textarea {
   font-weight: 800;
 }
 
+@media (max-width: 1024px) and (min-width: 761px) {
+  .home-layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  .home-left {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .home-center {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-right {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .board-feed-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 760px) {
   .app-shell {
     padding-bottom: 78px;
@@ -2412,7 +2571,7 @@ textarea {
   }
 
   .home-portal {
-    padding: 10px 10px 88px;
+    padding: 16px 14px 88px;
   }
 
   .home-scope {
