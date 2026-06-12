@@ -1,0 +1,54 @@
+  ▲ Next.js 14.2.35
+  - Local:        http://127.0.0.1:3000
+  - Network:      http://127.0.0.1:3000
+  - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 2.3s
+ ✓ Compiled /src/middleware in 492ms (171 modules)
+ ○ Compiling / ...
+ ✓ Compiled /login in 2.2s (889 modules)
+ GET /login 200 in 2727ms
+ GET / 200 in 4053ms
+ ○ Compiling /me ...
+ ✓ Compiled /me in 655ms (905 modules)
+ GET /me?_rsc=94cty 200 in 104ms
+ ✓ Compiled /api/auth/[...nextauth] in 258ms (593 modules)
+ GET /api/auth/csrf 200 in 2852ms
+ POST /api/auth/signout 200 in 56ms
+ GET /login 200 in 157ms
+ GET /login 200 in 63ms
+ GET /login 200 in 64ms
+ GET /?_rsc=3py13 200 in 48ms
+ GET /api/auth/providers 200 in 66ms
+ GET /api/auth/csrf 200 in 27ms
+ POST /api/auth/callback/credentials 200 in 97ms
+ GET /?_rsc=1p60s 200 in 49ms
+ ○ Compiling /boards ...
+ ✓ Compiled /boards in 609ms (911 modules)
+ GET /boards?_rsc=1s4v2 200 in 108ms
+ ✓ Compiled /games in 409ms (915 modules)
+ ✓ Compiled /popular in 392ms (917 modules)
+ GET /popular?_rsc=1th37 200 in 83ms
+ GET /me?_rsc=94cty 200 in 57ms
+ GET /login 200 in 246ms
+ GET /login 200 in 251ms
+ GET /me 200 in 93ms
+ GET /api/auth/csrf 200 in 2119ms
+ POST /api/auth/signout 200 in 35ms
+ GET /login 200 in 96ms
+ GET /?_rsc=3py13 200 in 45ms
+ GET /api/auth/providers 200 in 69ms
+ GET /api/auth/csrf 200 in 32ms
+ POST /api/auth/callback/credentials 200 in 122ms
+ GET /?_rsc=1p60s 200 in 73ms
+ ✓ Compiled in 663ms (1065 modules)
+ ✓ Compiled in 311ms (1065 modules)
+ ✓ Compiled in 284ms (1065 modules)
+ ✓ Compiled in 226ms (1065 modules)
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 987ms (1121 modules)
+ GET / 404 in 5ms
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 691ms (1124 modules)
+[?25h

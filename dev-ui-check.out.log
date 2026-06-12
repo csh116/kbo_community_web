@@ -1,0 +1,166 @@
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+  - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 13.2s
+ ○ Compiling /src/middleware ...
+ ✓ Compiled /src/middleware in 553ms (171 modules)
+ ○ Compiling /api/games ...
+ ✓ Compiled /api/games in 529ms (59 modules)
+ GET /api/games?date=2026-06-06 200 in 2156ms
+ ○ Compiling / ...
+ ✓ Compiled / in 7.9s (849 modules)
+ GET / 200 in 1578ms
+ GET / 200 in 9730ms
+ GET /api/games?date=2026-06-06 200 in 428ms
+ ○ Compiling /posts/[id] ...
+ ✓ Compiled /posts/[id] in 892ms (888 modules)
+ GET /posts/cmq58jpvn00014zubuu3jvxoq?_rsc=wkn8s 200 in 167ms
+ ✓ Compiled /api/posts/[id]/views in 332ms (601 modules)
+ POST /api/posts/cmq58jpvn00014zubuu3jvxoq/views 200 in 1211ms
+ GET /api/games?date=2026-06-06 200 in 354ms
+ GET /posts/cmq58jpvn00014zubuu3jvxoq?_rsc=izlyk 200 in 272ms
+ ○ Compiling /games ...
+ ✓ Compiled /games in 689ms (909 modules)
+ GET /?_rsc=3py13 200 in 548ms
+ GET /api/games?date=2026-06-06 200 in 276ms
+ GET / 200 in 676ms
+ ✓ Compiled /api/news/baseball in 520ms (612 modules)
+ GET /api/news/baseball 200 in 2430ms
+ GET /api/games?date=2026-06-06 200 in 199ms
+ GET /api/news/baseball 200 in 712ms
+ GET /api/news/baseball 200 in 1181ms
+ GET /api/games?date=2026-06-06 200 in 146ms
+ GET /api/news/baseball 200 in 733ms
+ GET /api/games?date=2026-06-06 200 in 148ms
+ GET /api/games?date=2026-06-06 200 in 183ms
+ GET /api/games?date=2026-06-10 200 in 112ms
+ GET /api/news/baseball 200 in 805ms
+ GET /api/games?date=2026-06-06 200 in 190ms
+ GET /api/games?date=2026-06-10 200 in 168ms
+ GET /api/news/baseball 200 in 719ms
+ GET /api/games?date=2026-06-06 200 in 253ms
+ GET /api/games?date=2026-06-10 200 in 199ms
+ GET /api/news/baseball 200 in 849ms
+ GET /api/games?date=2026-06-06 200 in 900ms
+ GET /api/games?date=2026-06-10 200 in 176ms
+ GET /api/games?date=2026-06-06 200 in 281ms
+ GET /api/games?date=2026-06-10 200 in 178ms
+ GET /api/news/baseball 200 in 798ms
+ GET /api/games?date=2026-06-06 200 in 154ms
+ GET /api/games?date=2026-06-10 200 in 90ms
+ GET /api/news/baseball 200 in 115ms
+ GET /api/games?date=2026-06-06 200 in 38ms
+ GET /api/news/baseball 200 in 54ms
+ GET /api/games?date=2026-06-10 200 in 60ms
+ GET /api/news/baseball 200 in 42ms
+ GET /api/games?date=2026-06-06 200 in 284ms
+ GET /api/games?date=2026-06-10 200 in 508ms
+ GET / 200 in 680ms
+ GET /api/games?date=2026-06-06 200 in 169ms
+ GET /api/news/baseball 200 in 849ms
+ GET /api/news/baseball 200 in 589ms
+ GET /api/games?date=2026-06-06 200 in 311ms
+ GET /api/news/baseball 200 in 1458ms
+ GET /api/games?date=2026-06-06 200 in 180ms
+ GET /api/news/baseball 200 in 567ms
+ GET /api/news/baseball 200 in 706ms
+ GET /api/games?date=2026-06-06 200 in 193ms
+ GET /api/news/baseball 200 in 383ms
+ GET /api/games?date=2026-06-06 200 in 263ms
+ GET /api/news/baseball 200 in 512ms
+ GET /api/games?date=2026-06-06 200 in 366ms
+ GET /api/news/baseball 200 in 916ms
+ GET /api/news/baseball 200 in 593ms
+ GET /api/games?date=2026-06-06 200 in 166ms
+ GET /api/news/baseball 200 in 434ms
+ GET /api/news/baseball 200 in 466ms
+ GET /api/games?date=2026-06-06 200 in 175ms
+ GET /api/news/baseball 200 in 422ms
+ GET /api/games?date=2026-06-06 200 in 420ms
+ GET /api/news/baseball 200 in 391ms
+ GET /api/games?date=2026-06-06 200 in 124ms
+ GET /api/news/baseball 200 in 879ms
+ GET /api/news/baseball 200 in 405ms
+ GET /api/games?date=2026-06-06 200 in 227ms
+ GET /api/news/baseball 200 in 518ms
+ GET /api/news/baseball 200 in 510ms
+ GET /api/games?date=2026-06-06 200 in 250ms
+ GET /api/news/baseball 200 in 390ms
+ GET /api/games?date=2026-06-06 200 in 293ms
+ GET /api/news/baseball 200 in 1175ms
+ GET /api/games?date=2026-06-06 200 in 133ms
+ GET /api/news/baseball 200 in 668ms
+ ○ Compiling /_error ...
+ GET /api/news/baseball 500 in 4309ms
+ GET / 500 in 46ms
+ GET /api/games?date=2026-06-06 500 in 35ms
+ ✓ Compiled /_not-found in 1180ms (1139 modules)
+ GET /_next/static/webpack/28b25a3c9fc11d1b.webpack.hot-update.json 404 in 975ms
+ GET / 200 in 499ms
+ GET /api/news/baseball 200 in 845ms
+ GET /api/games?date=2026-06-06 200 in 418ms
+ GET /api/news/baseball 200 in 532ms
+ GET /api/games?date=2026-06-06 200 in 149ms
+ GET /api/news/baseball 200 in 498ms
+ GET /api/news/baseball 500 in 28ms
+ GET /api/games?date=2026-06-06 500 in 23ms
+ GET /api/news/baseball 500 in 26ms
+ ✓ Compiled in 388ms (653 modules)
+ GET /?_rsc=1p60s 200 in 373ms
+ ✓ Compiled /_not-found in 232ms (1139 modules)
+ GET /api/games?date=2026-06-06 404 in 338ms
+ GET /api/news/baseball 500 in 23ms
+ GET /api/news/baseball 500 in 24ms
+ GET /api/games?date=2026-06-06 500 in 23ms
+ ✓ Compiled in 804ms (1141 modules)
+ ✓ Compiled in 393ms (665 modules)
+ GET /?_rsc=1p60s 200 in 340ms
+ GET /api/news/baseball 200 in 426ms
+ ✓ Compiled in 187ms (665 modules)
+ GET /?_rsc=1p60s 200 in 517ms
+ GET /api/games?date=2026-06-06 200 in 1347ms
+ GET /api/news/baseball 200 in 455ms
+ ✓ Compiled in 273ms (665 modules)
+ GET /?_rsc=1p60s 200 in 392ms
+ GET /api/news/baseball 200 in 454ms
+ ✓ Compiled /_not-found in 261ms (1152 modules)
+ GET /api/games?date=2026-06-06 404 in 411ms
+ ✓ Compiled in 276ms (666 modules)
+ GET /?_rsc=1p60s 200 in 1319ms
+ ✓ Compiled in 253ms (667 modules)
+ GET /?_rsc=1p60s 200 in 483ms
+ GET /api/news/baseball 200 in 450ms
+ ✓ Compiled in 350ms (667 modules)
+ GET /?_rsc=1p60s 200 in 332ms
+ GET /api/games?date=2026-06-06 200 in 2055ms
+ ✓ Compiled in 249ms (667 modules)
+ GET /?_rsc=1p60s 200 in 309ms
+ GET /api/news/baseball 200 in 1003ms
+ GET /api/news/baseball 200 in 475ms
+ GET /api/games?date=2026-06-06 404 in 54ms
+ ✓ Compiled in 701ms (1324 modules)
+ GET /?_rsc=1p60s 200 in 656ms
+ GET /?_rsc=1p60s 200 in 294ms
+ GET /api/news/baseball 200 in 340ms
+ ✓ Compiled in 16.1s (1167 modules)
+ GET /api/games?date=2026-06-06 404 in 93ms
+ GET /?_rsc=1p60s 200 in 531ms
+ GET /api/news/baseball 200 in 650ms
+ ✓ Compiled in 529ms (1167 modules)
+ GET /?_rsc=1p60s 200 in 308ms
+ GET /api/news/baseball 200 in 387ms
+ ✓ Compiled in 410ms (1167 modules)
+ GET /?_rsc=1p60s 200 in 380ms
+ GET /api/games?date=2026-06-06 200 in 9059ms
+ GET /api/news/baseball 200 in 804ms
+ GET /api/games?date=2026-06-06 404 in 75ms
+ GET /api/news/baseball 200 in 461ms
+ GET /api/news/baseball 200 in 487ms
+ GET /api/games?date=2026-06-06 404 in 26ms
+ GET /api/news/baseball 200 in 449ms
+ GET /api/games?date=2026-06-06 404 in 60ms
+ GET /api/news/baseball 200 in 531ms
+ GET /api/news/baseball 200 in 428ms
+ GET /api/games?date=2026-06-06 404 in 32ms

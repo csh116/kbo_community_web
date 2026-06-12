@@ -1,0 +1,228 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  phone        String?      @unique
+  passwordHash String?
+  nickname     String       @unique
+  role         String       @default("USER")
+  teamId       String?
+  team         Team?        @relation(fields: [teamId], references: [id])
+  status       String       @default("ACTIVE")
+  posts        Post[]
+  comments     Comment[]
+  reactions    Reaction[]
+  reports      Report[]     @relation("Reporter")
+  blocksMade   Block[]      @relation("Blocker")
+  blocksTaken  Block[]      @relation("Blocked")
+  adminActions AdminAction[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Team {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  shortName String
+  color     String
+  emblemUrl String?
+  users     User[]
+  boards    Board[]
+  posts     Post[]
+  gamesHome Game[]   @relation("HomeTeam")
+  gamesAway Game[]   @relation("AwayTeam")
+  createdAt DateTime @default(now())
+}
+
+model Board {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  name           String
+  description    String
+  allowAnonymous Boolean  @default(true)
+  isTeamBoard    Boolean  @default(false)
+  teamId         String?
+  team           Team?    @relation(fields: [teamId], references: [id])
+  posts          Post[]
+  createdAt      DateTime @default(now())
+
+  @@index([teamId])
+}
+
+model Post {
+  id          String        @id @default(cuid())
+  title       String
+  body        String
+  imageUrl    String?
+  status      String        @default("ACTIVE")
+  isAnonymous Boolean       @default(false)
+  isQuestion  Boolean       @default(false)
+  viewCount   Int           @default(0)
+  authorId    String
+  author      User          @relation(fields: [authorId], references: [id])
+  boardId     String
+  board       Board         @relation(fields: [boardId], references: [id])
+  teamId      String?
+  team        Team?         @relation(fields: [teamId], references: [id])
+  gameId      String?
+  game        Game?         @relation(fields: [gameId], references: [id])
+  gameSnapshotTakenAt DateTime?
+  gameSnapshotStatus String?
+  gameSnapshotInningLabel String?
+  gameSnapshotAwayScore Int?
+  gameSnapshotHomeScore Int?
+  attachments PostAttachment[]
+  comments    Comment[]
+  reactions   Reaction[]
+  reports     Report[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([boardId, createdAt])
+  @@index([teamId, createdAt])
+  @@index([gameId, createdAt])
+}
+
+model PostAttachment {
+  id        String   @id @default(cuid())
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  url       String
+  mediaType String
+  mimeType  String
+  fileName  String
+  size      Int
+  position  Int
+  createdAt DateTime @default(now())
+
+  @@index([postId, position])
+}
+
+model Comment {
+  id          String        @id @default(cuid())
+  body        String
+  status      String        @default("ACTIVE")
+  isAnonymous Boolean       @default(false)
+  authorId    String
+  author      User          @relation(fields: [authorId], references: [id])
+  postId      String
+  post        Post          @relation(fields: [postId], references: [id])
+  parentId    String?
+  parent      Comment?      @relation("CommentThread", fields: [parentId], references: [id])
+  replies     Comment[]     @relation("CommentThread")
+  reports     Report[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([postId, createdAt])
+}
+
+model Reaction {
+  id        String       @id @default(cuid())
+  type      String
+  userId    String
+  user      User         @relation(fields: [userId], references: [id])
+  postId    String
+  post      Post         @relation(fields: [postId], references: [id])
+  createdAt DateTime     @default(now())
+
+  @@unique([userId, postId])
+}
+
+model Report {
+  id          String       @id @default(cuid())
+  reason      String
+  status      String       @default("OPEN")
+  reporterId  String
+  reporter    User         @relation("Reporter", fields: [reporterId], references: [id])
+  postId      String?
+  post        Post?        @relation(fields: [postId], references: [id])
+  commentId   String?
+  comment     Comment?     @relation(fields: [commentId], references: [id])
+  createdAt   DateTime     @default(now())
+  reviewedAt  DateTime?
+
+  @@index([status, createdAt])
+}
+
+model Block {
+  id        String   @id @default(cuid())
+  blockerId String
+  blocker   User     @relation("Blocker", fields: [blockerId], references: [id])
+  blockedId String
+  blocked   User     @relation("Blocked", fields: [blockedId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([blockerId, blockedId])
+}
+
+model Game {
+  id          String     @id @default(cuid())
+  externalId  String?    @unique
+  startsAt    DateTime
+  status      String     @default("SCHEDULED")
+  inningLabel String?
+  stadium     String
+  homeTeamId  String
+  homeTeam    Team       @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeamId  String
+  awayTeam    Team       @relation("AwayTeam", fields: [awayTeamId], references: [id])
+  homeScore   Int?
+  awayScore   Int?
+  posts       Post[]
+  detailCache GameDetailCache?
+  source      String     @default("manual")
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([startsAt])
+}
+
+model GameDetailCache {
+  id                String   @id @default(cuid())
+  gameId            String   @unique
+  game              Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  source            String   @default("derived")
+  broadcastChannels String?
+  probablePitchers  String?
+  lineups           String?
+  headToHead        String?
+  teamComparison    String?
+  prediction        String?
+  rawJson           String?
+  fetchedAt         DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model NewsArticle {
+  id          String   @id @default(cuid())
+  externalId  String   @unique
+  title       String
+  url         String   @unique
+  source      String
+  publishedAt DateTime?
+  fetchedAt   DateTime @default(now())
+
+  @@index([publishedAt])
+  @@index([fetchedAt])
+}
+
+model AdminAction {
+  id        String   @id @default(cuid())
+  adminId   String
+  admin     User     @relation(fields: [adminId], references: [id])
+  target    String
+  action    String
+  note      String?
+  createdAt DateTime @default(now())
+}

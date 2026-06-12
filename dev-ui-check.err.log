@@ -1,0 +1,46 @@
+ ⨯ ./src/lib/game-ui.ts
+Error: Failed to read source code from C:\Users\auraj\Desktop\SH\kbo_communiy_web\src\lib\game-ui.ts
+
+Caused by:
+    지정된 파일을 찾을 수 없습니다. (os error 2)
+
+Import trace for requested module:
+./src/lib/game-ui.ts
+./src/components/games-schedule.tsx
+ ⨯ ./src/lib/game-ui.ts
+Error: Failed to read source code from C:\Users\auraj\Desktop\SH\kbo_communiy_web\src\lib\game-ui.ts
+
+Caused by:
+    지정된 파일을 찾을 수 없습니다. (os error 2)
+
+Import trace for requested module:
+./src/lib/game-ui.ts
+./src/components/games-schedule.tsx
+ ⨯ ./src/lib/game-ui.ts
+Error: Failed to read source code from C:\Users\auraj\Desktop\SH\kbo_communiy_web\src\lib\game-ui.ts
+
+Caused by:
+    지정된 파일을 찾을 수 없습니다. (os error 2)
+
+Import trace for requested module:
+./src/lib/game-ui.ts
+./src/components/games-schedule.tsx
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⨯ ./src/lib/kbo.ts
+Error: Failed to read source code from C:\Users\auraj\Desktop\SH\kbo_communiy_web\src\lib\kbo.ts
+
+Caused by:
+    지정된 파일을 찾을 수 없습니다. (os error 2)
+
+Import trace for requested module:
+./src/lib/kbo.ts
+./src/app/api/games/route.ts
+ ⨯ ./src/components/games-schedule.tsx
+Error: Failed to read source code from C:\Users\auraj\Desktop\SH\kbo_communiy_web\src\components\games-schedule.tsx
+
+Caused by:
+    지정된 파일을 찾을 수 없습니다. (os error 2)
+
+Import trace for requested module:
+./src/components/games-schedule.tsx
+./src/app/games/page.tsx

@@ -1,0 +1,11 @@
+ ⨯ ./src/lib/game-detail.ts
+Error: Failed to read source code from C:\Users\auraj\Desktop\SH\kbo_communiy_web\src\lib\game-detail.ts
+
+Caused by:
+    지정된 파일을 찾을 수 없습니다. (os error 2)
+
+Import trace for requested module:
+./src/lib/game-detail.ts
+./src/app/games/[id]/page.tsx
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload

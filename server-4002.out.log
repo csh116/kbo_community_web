@@ -1,0 +1,32 @@
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:4002
+  - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 3.5s
+ ✓ Compiled /src/middleware in 376ms (171 modules)
+ ○ Compiling /games/[id] ...
+ ✓ Compiled /games/[id] in 5.4s (835 modules)
+ GET /games/cmq451r6d004xxblrcak0nc2x 200 in 8035ms
+ GET /games/cmq451r63004vxblr8flwsnnn 200 in 3749ms
+ ✓ Compiled in 940ms (550 modules)
+ GET /games/cmq451r63004vxblr8flwsnnn?_rsc=m2oi7 200 in 203ms
+ GET /games/cmq451r5n004txblrmymbp91w 200 in 1704ms
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 5.5s (824 modules)
+ GET /_next/static/webpack/fc9952c86df5bf7d.webpack.hot-update.json 404 in 5392ms
+ GET /games/cmq451r5n004txblrmymbp91w?_rsc=1wphh 200 in 720ms
+ GET /games/cmq451r5n004txblrmymbp91w 200 in 708ms
+ ✓ Compiled in 123ms (492 modules)
+ ✓ Compiled in 384ms (920 modules)
+ GET /games/cmq451r5n004txblrmymbp91w?_rsc=1wphh 404 in 354ms
+ GET /games/cmq451r5n004txblrmymbp91w?_rsc=1wphh 404 in 22ms
+ GET /games/cmq451r5n004txblrmymbp91w 404 in 74ms
+ ○ Compiling /games/[id] ...
+ ✓ Compiled /games/[id] in 821ms (995 modules)
+ GET /_next/static/webpack/bbf7b62d92330b39.webpack.hot-update.json 404 in 2510ms
+ GET /games/cmq451r5n004txblrmymbp91w?_rsc=1kfer 200 in 2546ms
+ GET /games/cmq451r5n004txblrmymbp91w?_rsc=1wphh 200 in 79ms
+ GET /games/cmq451r5n004txblrmymbp91w 200 in 92ms
+ ✓ Compiled in 164ms (551 modules)
+ GET /games/cmq451r5n004txblrmymbp91w?_rsc=1wphh 200 in 108ms
